@@ -1,0 +1,353 @@
+
+
+.a2-container {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+.a2-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.a2-card:hover {
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* Header específico para cada sección */
+.a2-header-add {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.a2-header-search {
+    background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.a2-header-update {
+    background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%);
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.a2-header-delete {
+    background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.a2-header-add h1,
+.a2-header-search h1,
+.a2-header-update h1,
+.a2-header-delete h1 {
+    color: white;
+    font-size: 1.875rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    margin: 0;
+}
+
+.a2-form {
+    padding: 2rem;
+}
+
+.a2-form-group {
+    margin-bottom: 1.25rem;
+}
+
+.a2-label {
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 0.5rem;
+    display: block;
+    font-size: 0.875rem;
+}
+
+.a2-input,
+.a2-select,
+.a2-textarea {
+    width: 100%;
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+    color: #1a202c;
+    font-weight: 500;
+}
+
+.a2-input:focus,
+.a2-select:focus,
+.a2-textarea:focus {
+    border-color: #667eea;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    transform: translateX(5px);
+}
+
+.a2-input.error {
+    border-color: #ff6b6b;
+}
+
+/* Botones */
+.a2-btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: bold;
+    padding: 0.875rem 1.5rem;
+    border-radius: 0.75rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.a2-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.a2-btn-primary:active {
+    transform: translateY(0);
+}
+
+.a2-btn-success {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    color: white;
+    font-weight: bold;
+    padding: 0.875rem 1.5rem;
+    border-radius: 0.75rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.a2-btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(17, 153, 142, 0.3);
+}
+
+.a2-btn-danger {
+    background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+    color: white;
+    font-weight: bold;
+    padding: 0.875rem 1.5rem;
+    border-radius: 0.75rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.a2-btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(235, 51, 73, 0.3);
+}
+
+.a2-btn-secondary {
+    background: #4a5568;
+    color: white;
+    font-weight: bold;
+    padding: 0.875rem 1.5rem;
+    border-radius: 0.75rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.a2-btn-secondary:hover {
+    background: #2d3748;
+    transform: translateY(-2px);
+}
+
+/* Search y Delete layout */
+.a2-search-box {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.a2-search-input {
+    flex: 1;
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.a2-search-input:focus {
+    border-color: #667eea;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* Resultados encontrados */
+.a2-result-card {
+    background: #f0fff4;
+    border: 1px solid #38ef7d;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin-top: 1rem;
+    animation: slideIn 0.3s ease-out;
+}
+
+.a2-result-card h3 {
+    color: #11998e;
+    margin-bottom: 1rem;
+}
+
+.a2-result-detail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+}
+
+.a2-result-detail p {
+    margin: 0.5rem 0;
+    color: #4a5568;
+}
+
+.a2-result-detail strong {
+    color: #2d3748;
+}
+
+/* Confirmación de DELETE */
+.a2-confirm-box {
+    background: #fff3e0;
+    border: 1px solid #f2c94c;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.a2-confirm-box h3 {
+    color: #f2994a;
+    margin-bottom: 1rem;
+}
+
+.a2-confirm-details {
+    background: white;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    text-align: left;
+    margin: 1rem 0;
+}
+
+.a2-button-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+/* Mensajes */
+.a2-success {
+    background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+    color: white;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    margin-bottom: 1rem;
+    animation: slideIn 0.3s ease-out;
+}
+
+.a2-error {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%);
+    color: white;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    margin-bottom: 1rem;
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Hint */
+.a2-hint {
+    font-size: 0.75rem;
+    color: #718096;
+    margin-top: 0.25rem;
+}
+
+/* Navegación */
+.a2-nav-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #e2e8f0;
+}
+
+.a2-nav-link {
+    background: #4a5568;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.a2-nav-link:hover {
+    background: #2d3748;
+    transform: translateY(-2px);
+}
+
+/* Grid para formularios largos */
+.a2-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+/* Animaciones */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .a2-form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .a2-search-box {
+        flex-direction: column;
+    }
+    
+    .a2-search-input {
+        width: 100%;
+    }
+    
+    .a2-button-group {
+        flex-direction: column;
+    }
+}
