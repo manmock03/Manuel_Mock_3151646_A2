@@ -1,7 +1,7 @@
 import pool from '../../lib/db';
 
 export default async function handler(req, res) {
-    // Solo permitir método DELETE
+    // only use delete method
     if (req.method !== 'DELETE') {
         return res.status(405).json({ message: 'Method not allowed' });
     }
@@ -13,7 +13,7 @@ export default async function handler(req, res) {
     }
     
     try {
-        // Verificar si el electrodoméstico existe
+        // Verified if the item exist
         const [applianceRows] = await pool.query(
             'SELECT UserID FROM Appliance WHERE SerialNumber = ?',
             [serialNumber]
@@ -25,19 +25,19 @@ export default async function handler(req, res) {
         
         const userID = applianceRows[0].UserID;
         
-        // Eliminar el electrodoméstico
+        // Delete item
         await pool.query(
             'DELETE FROM Appliance WHERE SerialNumber = ?',
             [serialNumber]
         );
         
-        // Verificar si el usuario tiene otros electrodomésticos
+        // Verify if the user have another items
         const [remainingAppliances] = await pool.query(
             'SELECT COUNT(*) as count FROM Appliance WHERE UserID = ?',
             [userID]
         );
         
-        // Si no tiene más electrodomésticos, eliminar el usuario
+    
         if (remainingAppliances[0].count === 0) {
             await pool.query('DELETE FROM User WHERE UserID = ?', [userID]);
         }

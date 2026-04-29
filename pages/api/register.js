@@ -4,7 +4,7 @@ import path from 'path';
 
 const inventoryPath = path.join(process.cwd(), 'inventory.json');
 
-// Function to sanitize input (prevent XSS)
+// Function to sanitize input 
 function sanitizeInput(input) {
   if (!input) return '';
   return input

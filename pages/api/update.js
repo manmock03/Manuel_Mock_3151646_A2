@@ -1,7 +1,7 @@
 import pool from '../../lib/db';
 
 export default async function handler(req, res) {
-    // Solo permitir método PUT
+    // Only use Put method
     if (req.method !== 'PUT') {
         return res.status(405).json({ message: 'Method not allowed' });
     }
@@ -13,7 +13,7 @@ export default async function handler(req, res) {
     }
     
     try {
-        // 1. Obtener el UserID del electrodoméstico
+        // 1. get the user id of the item
         const [applianceRows] = await pool.query(
             'SELECT UserID FROM Appliance WHERE SerialNumber = ?',
             [data.serialNumber]
@@ -25,7 +25,7 @@ export default async function handler(req, res) {
         
         const userID = applianceRows[0].UserID;
         
-        // 2. Actualizar datos del usuario
+        // 2. update the user details
         await pool.query(
             `UPDATE User 
              SET FirstName = ?, LastName = ?, Address = ?, Mobile = ?, Email = ?, Eircode = ?
@@ -33,7 +33,7 @@ export default async function handler(req, res) {
             [data.FirstName, data.LastName, data.Address, data.Mobile, data.Email, data.Eircode, userID]
         );
         
-        // 3. Actualizar datos del electrodoméstico
+        // 3. update item details
         await pool.query(
             `UPDATE Appliance 
              SET ApplianceType = ?, Brand = ?, ModelNumber = ?, PurchaseDate = ?, 
